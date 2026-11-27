@@ -5,7 +5,7 @@ Each plugin connects Cursor to one of Razorpay's hosted MCP servers.
 
 | Plugin | What it does | MCP endpoint |
 |---|---|---|
-| [Razorpay ACE Marketplace](plugins/razorpay-ace-marketplace/) | Shop across Indian D2C brands (Shopify, Fynd and more) and check out via Razorpay hosted checkout | `https://merchants.agent.razorpay.com/mcp` |
+| [Shop by Razorpay](plugins/shop-by-razorpay/) | Shop across Indian D2C brands (Shopify, Fynd and more), apply offers and check out with traditional and agentic payment methods | `https://merchants.agent.razorpay.com/mcp` |
 | [Razorpay](plugins/razorpay-remote-mcp-server/) | Work with your Razorpay account: payments, orders, refunds, payment links, settlements | `https://mcp.razorpay.com/mcp` |
 
 ## Repository layout
@@ -13,7 +13,7 @@ Each plugin connects Cursor to one of Razorpay's hosted MCP servers.
 ```
 .cursor-plugin/marketplace.json       # lists every plugin in this repo
 plugins/
-  razorpay-ace-marketplace/
+  shop-by-razorpay/
     .cursor-plugin/plugin.json        # plugin manifest
     mcp.json                          # MCP server URL
     assets/logo.svg
@@ -38,7 +38,7 @@ This repo is **configuration only**.
 - **Contains:** plugin manifests, the public URLs of Razorpay's hosted MCP servers, READMEs and logos.
 - **Never contains:** service source code, API keys, tokens, OAuth client secrets or any other credentials, internal hostnames, or customer and merchant data.
 
-Authentication happens on the MCP servers themselves. The ACE Marketplace browsing and cart tools work without sign-in. Account-level actions sign the user in through Razorpay's OAuth flow at connect time. Nothing in these files carries a credential.
+Authentication happens on the MCP servers themselves. Both servers sign the user in through Razorpay's OAuth flow at connect time; Shop by Razorpay requires sign-in for every call. Nothing in these files carries a credential.
 
 `scripts/validate.py` enforces this in CI. It rejects non-https URLs, any MCP host outside the allowlist (`merchants.agent.razorpay.com`, `mcp.razorpay.com`), inline auth headers, and undeclared `${VAR}` placeholders. Gitleaks scans the full git history on every PR and push.
 
