@@ -10,9 +10,9 @@
   },
   "plugins": [
     {
-      "name": "razorpay-ace-marketplace",
-      "source": "./plugins/razorpay-ace-marketplace",
-      "description": "Shop across thousands of Indian D2C brands and check out via Razorpay's secure hosted checkout."
+      "name": "shop-by-razorpay",
+      "source": "./plugins/shop-by-razorpay",
+      "description": "Shop by Razorpay: shop across thousands of Indian D2C brands in one integration, across Shopify, Fynd and other commerce-platform stores. Browse, compare, add to cart, apply offers and check out with all traditional and agentic payment methods, powered by Razorpay."
     },
     {
       "name": "razorpay-remote-mcp-server",

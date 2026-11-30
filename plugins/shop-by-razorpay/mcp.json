@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "razorpay-ace-marketplace": {
+    "shop-by-razorpay": {
       "url": "https://merchants.agent.razorpay.com/mcp"
     }
   }
